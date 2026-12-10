@@ -117,6 +117,17 @@ const openSearchForm = () => {
     display.value = true;
 }
 const ok = async () => {
+    const missingFields = [
+        !applyForm.value.applyName?.trim() && '姓名',
+        !applyForm.value.applySex && '性別',
+        !applyForm.value.applyPhone?.trim() && '聯絡電話',
+        !applyForm.value.applyEmail?.trim() && 'Email'
+    ].filter(Boolean);
+    if (missingFields.length > 0) {
+        toast.add({ severity: 'warn', summary: '欄位未填寫', detail: `請填寫：${missingFields.join('、')}`, life: 3000 });
+        return;
+    }
+
     // const token = await executeRecaptcha("submit_form");
     // const flag = await verifyRecaptcha(token);
     const flag = true;
