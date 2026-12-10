@@ -20,7 +20,8 @@
                     </template>
                 </TabMenu>
                 <Button type="button" icon="pi pi-bars" @click="toggle" aria-haspopup="true"
-                    aria-controls="overlay_menu" class="menu-toggle-btn p-button-icon-only"></Button>
+                    aria-controls="overlay_menu" aria-label="開啟導覽選單"
+                    class="menu-toggle-btn p-button-icon-only"></Button>
                 <Menu ref="popupMenu" id="overlay_menu" :model="items" :popup="true">
                     <template #item="{ item, props }">
                         <router-link v-if="item.route" v-slot="{ href, navigate }" :to="item.route" custom>
@@ -78,26 +79,32 @@ onMounted(() => authCheck);
 
 <style scoped>
 .header {
-    height: 100px;
+    position: relative;
+    z-index: 10;
+    min-height: 100px;
     background-color: #ffffff;
 }
 
 .content {
-    position: absolute;
-    left: 8%;
-    width: 92%;
-    padding-top: 10px;
-    font-weight: bold;
     display: flex;
-    flex-direction: row;
+    width: min(100% - 48px, 1600px);
+    min-height: 100px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin: 0 auto;
 }
 
 .banner {
-    position: relative;
+    display: flex;
+    flex: 0 0 350px;
+    align-items: center;
 }
 
 .large-banner {
     display: block;
+    width: 100%;
+    height: auto;
     cursor: pointer;
 }
 
@@ -108,10 +115,32 @@ onMounted(() => authCheck);
 
 .menu {
     display: flex;
-    flex-direction: row-reverse;
-    width: 100%;
-    padding-top: 20px;
-    font-size: 25px;
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.menu :deep(.p-tabmenu) {
+    min-width: 0;
+}
+
+.menu :deep(.p-tabmenu-nav) {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+}
+
+.menu :deep(.p-menuitem-link) {
+    gap: 8px;
+    padding: 14px clamp(8px, 1vw, 18px);
+    white-space: nowrap;
+    font-size: clamp(15px, 1.25vw, 20px);
+}
+
+.menu :deep(.p-menuitem-link img) {
+    width: 22px !important;
+    margin-right: 0 !important;
 }
 
 .p-button {
@@ -128,60 +157,68 @@ onMounted(() => authCheck);
     justify-content: center;
     width: 35px;
     height: 35px;
-    padding: 0;
 }
 
-@media (max-width: 800px) {
-    .header {
-        height: 60px;
-        background-color: #ffffff;
+.menu-toggle-btn {
+    display: none !important;
+}
+
+@media (max-width: 1150px) {
+    .header,
+    .content {
+        min-height: 76px;
     }
 
     .content {
-        position: absolute;
-        left: 5%;
-        width: 95%;
-        padding-top: 10px;
-        font-weight: bold;
-        display: flex;
-        flex-direction: row;
+        width: calc(100% - 40px);
+        gap: 16px;
     }
 
     .large-banner {
         display: none;
-        cursor: pointer;
     }
 
     .small-banner {
         display: block;
-        cursor: pointer;
+        width: min(200px, 44vw);
+        height: auto;
+    }
+
+    .banner {
+        flex: 0 1 200px;
+        min-width: 0;
     }
 
     .menu {
-        display: flex;
-        flex-direction: row-reverse;
-        padding-top: 5px;
-        padding-right: 5px;
-        width: 100%;
+        flex: 0 0 auto;
     }
 
-    .p-tabmenu {
+    .menu :deep(.p-tabmenu) {
         display: none;
     }
 
-    .p-button {
-        display: block;
-        background-color: rgba(23, 187, 239);
-        border-color: rgba(23, 187, 239);
-        width: 35px;
-        height: 35px;
+    .menu-toggle-btn {
+        display: flex !important;
+        width: 42px;
+        height: 42px;
+        border-color: #28b5cc;
+        background-color: #28b5cc;
     }
-
 }
 
-@media (min-width: 800px) {
+@media (max-width: 480px) {
+    .content {
+        width: calc(100% - 28px);
+        gap: 10px;
+    }
+
+    .small-banner {
+        width: min(180px, 48vw);
+    }
+
     .menu-toggle-btn {
-        display: none !important;
+        width: 40px;
+        height: 40px;
     }
 }
 </style>
