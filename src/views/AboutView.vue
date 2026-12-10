@@ -40,7 +40,7 @@
   </Dialog>
   <Dialog v-model:visible="msgDetailVisible" modal :header="dialogInfo.header" :style="{ width: '50%' }"
     :breakpoints="{ '1200px': '60%', '800px': '80%' }">
-    <p>{{ dialogInfo.date }}</p>
+    <p>{{ formatAnnounceDate(dialogInfo.date) }}</p>
     <Skeleton v-show="!dialogInfo.content" width="30%"></Skeleton>
     <p class="msgWidth" v-html="dialogInfo.content"></p>
     <Skeleton v-show="!dialogInfo.content" width="100%" height="15rem"></Skeleton>
@@ -56,6 +56,7 @@ import apiClient from '../request/request';
 import { useRouter } from 'vue-router';
 import { useToast } from "primevue/usetoast";
 import ActCard from '../components/card/ActCard.vue';
+import dayjs from 'dayjs';
 
 const router = useRouter();
 const toast = useToast();
@@ -139,9 +140,17 @@ const initCarouselNumVisible = () => {
 const getBulletinBoard = async () => {
   loading.value = true;
   await apiClient.get('/api/bulletinBoard/getAll').then(res => {
-    data.value = res.data;
+    data.value = res.data.map((item: BulletinBoardItem) => ({
+      ...item,
+      announceDate: formatAnnounceDate(item.announceDate)
+    }));
   }).catch(err => console.error(err))
     .finally(() => loading.value = false);
+}
+const formatAnnounceDate = (value: string | Date | undefined) => {
+  if (!value) return '';
+  const date = dayjs(value);
+  return date.isValid() ? date.format('YYYY/MM/DD') : value;
 }
 const handleSelectedRow = (row: any) => {
   resetDialogInfo();
